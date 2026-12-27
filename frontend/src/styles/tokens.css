@@ -1,0 +1,131 @@
+/* VibePost Design Tokens — Strictly Custom CSS (No Tailwind) */
+
+:root,
+[data-theme='light'] {
+  /* Fonts */
+  --vp-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --vp-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Brand & Accents */
+  --vp-primary: #4f46e5;
+  --vp-primary-hover: #4338ca;
+  --vp-primary-soft: rgba(79, 70, 229, 0.08);
+  --vp-primary-soft-hover: rgba(79, 70, 229, 0.14);
+  --vp-accent-rose: #f43f5e;
+  --vp-accent-rose-soft: rgba(244, 63, 94, 0.1);
+  --vp-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #6366f1 52%, #ec4899 100%);
+  --vp-cover-gradient: radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.28), transparent 55%),
+    radial-gradient(circle at 82% 18%, rgba(236, 72, 153, 0.22), transparent 50%),
+    radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.18), transparent 55%),
+    linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+
+  /* Semantic */
+  --vp-success: #059669;
+  --vp-success-soft: rgba(16, 185, 129, 0.1);
+  --vp-warning: #d97706;
+  --vp-warning-soft: rgba(245, 158, 11, 0.12);
+  --vp-danger: #e11d48;
+  --vp-danger-soft: rgba(225, 29, 72, 0.1);
+
+  /* Surfaces */
+  --vp-bg: #f6f7fb;
+  --vp-surface: #ffffff;
+  --vp-surface-elevated: #ffffff;
+  --vp-surface-muted: #f1f3f9;
+  --vp-surface-hover: #f4f6fb;
+  --vp-surface-glass: rgba(246, 247, 251, 0.82);
+  --vp-card-glass: rgba(255, 255, 255, 0.88);
+  --vp-backdrop: rgba(15, 23, 42, 0.56);
+
+  /* Borders & Dividers */
+  --vp-border: rgba(15, 23, 42, 0.08);
+  --vp-border-strong: rgba(15, 23, 42, 0.14);
+  --vp-divider: rgba(15, 23, 42, 0.065);
+
+  /* Typography */
+  --vp-text-primary: #0f172a;
+  --vp-text-secondary: #475569;
+  --vp-text-tertiary: #57657a;
+  --vp-text-on-primary: #ffffff;
+
+  /* Shadows */
+  --vp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --vp-shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --vp-shadow-lg: 0 24px 60px -16px rgba(15, 23, 42, 0.2), 0 8px 20px rgba(15, 23, 42, 0.06);
+  --vp-shadow-primary: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
+
+  /* Radii */
+  --vp-radius-xs: 8px;
+  --vp-radius-sm: 12px;
+  --vp-radius-md: 16px;
+  --vp-radius-lg: 20px;
+  --vp-radius-xl: 24px;
+  --vp-radius-pill: 9999px;
+
+  /* Layout dimensions */
+  --vp-max-width: 1320px;
+  --vp-left-width: 252px;
+  --vp-left-compact-width: 78px;
+  --vp-right-width: 324px;
+  --vp-feed-max-width: 660px;
+  --vp-mobile-header-height: 58px;
+  --vp-mobile-nav-height: 64px;
+
+  /* Scrollbars */
+  --vp-scroll-thumb: rgba(15, 23, 42, 0.16);
+  --vp-scroll-thumb-hover: rgba(15, 23, 42, 0.28);
+
+  /* Transitions */
+  --vp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='dark'] {
+  --vp-primary: #818cf8;
+  --vp-primary-hover: #6366f1;
+  --vp-primary-soft: rgba(129, 140, 248, 0.14);
+  --vp-primary-soft-hover: rgba(129, 140, 248, 0.22);
+  --vp-accent-rose: #fb7185;
+  --vp-accent-rose-soft: rgba(251, 113, 133, 0.16);
+  --vp-accent-gradient: linear-gradient(135deg, #6366f1 0%, #818cf8 50%, #f472b6 100%);
+  --vp-cover-gradient: radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.36), transparent 55%),
+    radial-gradient(circle at 82% 20%, rgba(244, 114, 182, 0.24), transparent 50%),
+    radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.18), transparent 55%),
+    linear-gradient(135deg, #12172a 0%, #19152d 55%, #1d1628 100%);
+
+  --vp-success: #34d399;
+  --vp-success-soft: rgba(52, 211, 153, 0.14);
+  --vp-warning: #fbbf24;
+  --vp-warning-soft: rgba(251, 191, 36, 0.14);
+  --vp-danger: #fb7185;
+  --vp-danger-soft: rgba(251, 113, 133, 0.15);
+
+  --vp-bg: #080b12;
+  --vp-surface: #111622;
+  --vp-surface-elevated: #161c2c;
+  --vp-surface-muted: #171e2f;
+  --vp-surface-hover: #192133;
+  --vp-surface-glass: rgba(8, 11, 18, 0.8);
+  --vp-card-glass: rgba(17, 22, 34, 0.86);
+  --vp-backdrop: rgba(2, 6, 15, 0.72);
+
+  --vp-border: rgba(148, 163, 184, 0.13);
+  --vp-border-strong: rgba(148, 163, 184, 0.22);
+  --vp-divider: rgba(148, 163, 184, 0.1);
+
+  --vp-text-primary: #f1f5f9;
+  --vp-text-secondary: #cbd5e1;
+  --vp-text-tertiary: #8c9bb0;
+  --vp-text-on-primary: #ffffff;
+
+  --vp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --vp-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --vp-shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --vp-shadow-lg: 0 28px 70px -16px rgba(0, 0, 0, 0.75);
+  --vp-shadow-primary: 0 12px 26px -8px rgba(99, 102, 241, 0.5);
+
+  --vp-scroll-thumb: rgba(148, 163, 184, 0.24);
+  --vp-scroll-thumb-hover: rgba(148, 163, 184, 0.4);
+}

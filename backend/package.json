@@ -1,0 +1,41 @@
+{
+  "name": "vibepost-backend",
+  "version": "1.0.0",
+  "description": "VibePost REST API built with Node.js, Express, Mongoose, MongoDB Atlas, Cloudinary, JWT, and bcrypt",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/api.test.js",
+    "check": "node --check src/server.js && node --check src/app.js"
+  },
+  "keywords": [
+    "mern",
+    "express",
+    "mongoose",
+    "mongodb",
+    "cloudinary",
+    "jwt",
+    "bcrypt"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cloudinary": "^2.5.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.10.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.5.0",
+    "zod": "^3.24.2"
+  }
+}
