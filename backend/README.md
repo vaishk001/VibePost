@@ -2,6 +2,9 @@
 
 Modular, deployment-ready REST API built with **Node.js, Express, Mongoose, MongoDB Atlas, Cloudinary, JWT, and bcrypt**.
 
+- **Live API (Render):** https://vibepost-api-pugr.onrender.com/api/v1
+- **Health Check:** https://vibepost-api-pugr.onrender.com/api/v1/health
+
 ## Architecture
 
 - **Strictly two MongoDB collections**: `users` and `posts` (no extra session, token, like, or comment collections).
@@ -9,6 +12,7 @@ Modular, deployment-ready REST API built with **Node.js, Express, Mongoose, Mong
 - **Stateless JWT + session revocation without extra collections**: `tokenVersion` lives on each `users` document. Issuing short-lived access tokens and refresh tokens (both as `httpOnly` cookies and JSON fields for Bearer clients) supports session persistence, password-change invalidation, and `logout-all`.
 - **Real Cloudinary image uploads**: Uses `multer` memory storage + magic-byte MIME validation + Cloudinary `upload_stream`, with automatic rollback on DB failure and cleanup on image replacement/post deletion/account deletion.
 - **Zero mocks**: Missing Cloudinary credentials return `503 CLOUDINARY_NOT_CONFIGURED` honestly in development and fail fast at startup in production.
+- **Strict ID & feed efficiency**: Validates IDs with a strict 24-hex ObjectId regex (rejects arbitrary 12-char strings cleanly) and slices `likes` (`-10`) / `comments` (`-3`) inside MongoDB aggregation while accurately computing `isLikedByMe` against the full `likes` array.
 
 ## Folder Structure
 
@@ -55,6 +59,7 @@ backend/
   - `posts_commented_desc`: `{ commentCount: -1, _id: -1 }`
   - `posts_author_created_desc`: `{ 'author.userId': 1, createdAt: -1, _id: -1 }`
   - `posts_author_popular_desc`: `{ 'author.userId': 1, likeCount: -1, _id: -1 }`
+  - `posts_author_commented_desc`: `{ 'author.userId': 1, commentCount: -1, _id: -1 }`
   - `posts_likes_user`: `{ 'likes.userId': 1 }`
   - `posts_comments_user`: `{ 'comments.userId': 1 }`
   - `posts_search_text`: `{ text: 'text', 'author.username': 'text', 'comments.text': 'text' }`
@@ -120,9 +125,9 @@ npm test
 
 1. Set `NODE_ENV=production`, strong `JWT_SECRET` (32+ chars) and distinct `JWT_REFRESH_SECRET`.
 2. Set `MONGODB_URI` to your MongoDB Atlas SRV connection string and `MONGODB_DB_NAME`.
-3. Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
-4. Set `CORS_ORIGINS` to your deployed frontend origin(s) (comma-separated).
+3. Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and `CLOUDINARY_FOLDER_MODE` (`dynamic` for newer Cloudinary accounts, `fixed` for legacy accounts).
+4. Set `CORS_ORIGINS` to your deployed frontend origin(s) (comma-separated, no trailing slash).
 5. Set `COOKIE_SECURE=true` and `COOKIE_SAME_SITE=none` (for cross-site frontend/API domains over HTTPS).
 6. Set `TRUST_PROXY=1` when running behind Render, Railway, Fly.io, Heroku, or NGINX so rate limiting uses the real client IP.
-7. Start with `npm start` (verifies indexes on boot for both collections).
+7. Deploy effortlessly with the root [`../render.yaml`](../render.yaml) Render Blueprint, or start manually with `npm start` (verifies indexes on boot for both collections).
 
