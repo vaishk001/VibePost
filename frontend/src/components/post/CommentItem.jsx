@@ -138,11 +138,9 @@ export function CommentItem({ comment, postId, postAuthorId }) {
         ) : (
           <Box
             sx={{
-              px: 1.5,
-              py: 1,
-              borderRadius: '14px',
-              backgroundColor: 'var(--vp-surface-muted)',
-              border: '1px solid var(--vp-border)',
+              pl: 1.5,
+              py: 0.35,
+              borderLeft: '2px solid var(--vp-divider)',
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mb: 0.25 }}>

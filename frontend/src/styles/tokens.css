@@ -62,11 +62,10 @@
   --vp-radius-pill: 9999px;
 
   /* Dashboard Layout Dimensions */
-  --vp-navbar-height: 60px;
-  --vp-left-width: 240px;
+  --vp-navbar-height: 58px;
+  --vp-left-width: 248px;
   --vp-left-compact-width: 72px;
-  --vp-right-width: 304px;
-  --vp-feed-max-width: 680px;
+  --vp-right-width: 320px;
   --vp-mobile-nav-height: 62px;
 
   /* Scrollbars */

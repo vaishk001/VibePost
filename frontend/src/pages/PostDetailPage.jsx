@@ -53,12 +53,12 @@ export function PostDetailPage() {
       </header>
 
       {postQuery.isLoading ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           <PostCardSkeleton withImage />
-          <Box className="vp-card" sx={{ p: 2.5 }}>
-            <Skeleton width="30%" height={24} sx={{ mb: 2 }} />
-            <Skeleton height={48} sx={{ borderRadius: '9999px', mb: 2 }} />
-            <Skeleton height={58} sx={{ borderRadius: '14px' }} />
+          <Box className="vp-stream-row">
+            <Skeleton width="24%" height={22} sx={{ mb: 2 }} />
+            <Skeleton height={44} sx={{ borderRadius: '9999px', mb: 2 }} />
+            <Skeleton height={52} sx={{ borderRadius: '10px' }} />
           </Box>
         </Box>
       ) : postQuery.isError || !post ? (
@@ -76,14 +76,14 @@ export function PostDetailPage() {
           }
         />
       ) : (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           <PostCard
             post={post}
             isDetailView
             onDeleted={() => navigate('/', { replace: true })}
           />
 
-          <Box className="vp-card vp-anim-fade-up" sx={{ p: { xs: 2, sm: 2.5 } }}>
+          <Box className="vp-stream-row vp-anim-fade-up">
             <CommentSection post={post} mode="full" />
           </Box>
         </Box>

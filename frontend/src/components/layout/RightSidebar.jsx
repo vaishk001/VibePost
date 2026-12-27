@@ -1,11 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import {
-  Box,
-  Button,
-  Skeleton,
-  Typography,
-} from '@mui/material';
+import { Box, Button, Skeleton, Typography } from '@mui/material';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
 import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
@@ -49,8 +44,8 @@ export function RightSidebar() {
   return (
     <aside className="vp-right-rail" aria-label="Details and discovery">
       {/* Popular posts */}
-      <Box className="vp-card" sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+      <section className="vp-rail-section">
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
             <TrendingUpRoundedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
             <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
@@ -81,9 +76,9 @@ export function RightSidebar() {
             ))}
           </Box>
         ) : popularQuery.isError ? (
-          <Box sx={{ py: 0.5 }}>
-            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 1 }}>
-              Unable to load popular posts while the API is offline.
+          <Box sx={{ py: 0.25 }}>
+            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 0.75 }}>
+              Unable to load popular posts right now.
             </Typography>
             <Button
               size="small"
@@ -170,11 +165,11 @@ export function RightSidebar() {
             ))}
           </Box>
         )}
-      </Box>
+      </section>
 
-      {/* People on VibePost */}
-      <Box className="vp-card" sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+      {/* People */}
+      <section className="vp-rail-section">
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
             <GroupsOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
             <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
@@ -208,9 +203,9 @@ export function RightSidebar() {
             ))}
           </Box>
         ) : peopleQuery.isError ? (
-          <Box sx={{ py: 0.5 }}>
-            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 1 }}>
-              Unable to load members while the API is offline.
+          <Box sx={{ py: 0.25 }}>
+            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 0.75 }}>
+              Unable to load members right now.
             </Typography>
             <Button
               size="small"
@@ -227,7 +222,7 @@ export function RightSidebar() {
             New community profiles will appear here as people join.
           </Typography>
         ) : (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.35 }}>
             {people.map((person) => (
               <Box
                 key={person.id}
@@ -257,11 +252,11 @@ export function RightSidebar() {
             ))}
           </Box>
         )}
-      </Box>
+      </section>
 
-      {/* Live System Status (real /api/v1/health data) */}
-      <Box className="vp-card" sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+      {/* Live System Status */}
+      <section className="vp-rail-section">
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.35 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
             <MonitorHeartOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
             <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
@@ -280,7 +275,7 @@ export function RightSidebar() {
           )}
         </Box>
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.85, fontSize: '0.79rem' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.9 }}>
           {[
             {
               label: 'API server',
@@ -309,7 +304,7 @@ export function RightSidebar() {
             },
           ].map((row) => (
             <Box key={row.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '0.79rem', color: 'var(--vp-text-secondary)' }}>
+              <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-secondary)' }}>
                 {row.label}
               </Typography>
               <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.65 }}>
@@ -327,7 +322,7 @@ export function RightSidebar() {
                 />
                 <Typography
                   sx={{
-                    fontSize: '0.76rem',
+                    fontSize: '0.77rem',
                     fontWeight: 600,
                     color: healthQuery.isLoading
                       ? 'var(--vp-text-tertiary)'
@@ -342,24 +337,24 @@ export function RightSidebar() {
             </Box>
           ))}
         </Box>
-      </Box>
+      </section>
 
       {/* Keyboard shortcuts */}
-      <Box className="vp-card" sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9, mb: 1.1 }}>
+      <section className="vp-rail-section">
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9, mb: 1.2 }}>
           <KeyboardOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
           <Typography sx={{ fontWeight: 600, fontSize: '0.84rem', color: 'var(--vp-text-primary)' }}>
             Shortcuts
           </Typography>
         </Box>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.7 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
           {[
             { label: 'Focus search', keys: ['/'] },
             { label: 'Quick search', keys: ['Ctrl', 'K'] },
             { label: 'Submit post', keys: ['Ctrl', 'Enter'] },
           ].map((item) => (
             <Box key={item.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontSize: '0.78rem', color: 'var(--vp-text-tertiary)' }}>
+              <Typography sx={{ fontSize: '0.79rem', color: 'var(--vp-text-tertiary)' }}>
                 {item.label}
               </Typography>
               <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.4 }}>
@@ -372,7 +367,7 @@ export function RightSidebar() {
             </Box>
           ))}
         </Box>
-      </Box>
+      </section>
     </aside>
   );
 }

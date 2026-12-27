@@ -3,15 +3,15 @@ import { Box, Typography } from '@mui/material';
 export function EmptyState({ icon, title, description, action, compact = false }) {
   return (
     <Box
-      className="vp-card vp-anim-fade-up"
+      className="vp-anim-fade-up"
       sx={{
         px: compact ? 3 : 4,
-        py: compact ? 4 : 6,
+        py: compact ? 6 : 9,
         textAlign: 'center',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: 1.5,
+        gap: 1.35,
       }}
     >
       {icon && (
@@ -47,7 +47,7 @@ export function EmptyState({ icon, title, description, action, compact = false }
           variant="body2"
           sx={{
             color: 'var(--vp-text-tertiary)',
-            maxWidth: 380,
+            maxWidth: 420,
             lineHeight: 1.55,
           }}
         >
@@ -58,4 +58,3 @@ export function EmptyState({ icon, title, description, action, compact = false }
     </Box>
   );
 }
-

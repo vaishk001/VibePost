@@ -92,12 +92,11 @@ export function PostCard({ post, isDetailView = false, onDeleted }) {
   return (
     <Box
       component="article"
-      className={`vp-card vp-anim-fade-up${isDetailView ? '' : ' vp-card-interactive'}`}
+      className={`vp-stream-row vp-anim-fade-up${isDetailView ? '' : ' vp-stream-row--hover'}`}
       sx={{
-        p: { xs: 2, sm: 2.5 },
         display: 'flex',
         flexDirection: 'column',
-        gap: 1.5,
+        gap: 1.4,
       }}
     >
       {/* Header */}
@@ -253,8 +252,7 @@ export function PostCard({ post, isDetailView = false, onDeleted }) {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1,
-          pt: 1.15,
-          borderTop: '1px solid var(--vp-divider)',
+          pt: 0.6,
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>

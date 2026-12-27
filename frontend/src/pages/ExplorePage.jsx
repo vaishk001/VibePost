@@ -215,7 +215,17 @@ export function ExplorePage() {
 
       {/* Filter chips for posts */}
       {tab === 'posts' && (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2, flexWrap: 'wrap' }}>
+        <Box
+          className="vp-stream-row"
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            py: '12px !important',
+            flexWrap: 'wrap',
+            backgroundColor: 'var(--vp-bg)',
+          }}
+        >
           {sortOptions.map((option) => {
             const active = effectiveSort === option.value;
             return (
@@ -250,7 +260,7 @@ export function ExplorePage() {
       {/* Results body */}
       {tab === 'posts' ? (
         postsQuery.isLoading ? (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box>
             <PostCardSkeleton withImage />
             <PostCardSkeleton />
           </Box>
@@ -283,21 +293,21 @@ export function ExplorePage() {
             }
           />
         ) : (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box>
             {posts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}
           </Box>
         )
       ) : peopleQuery.isLoading ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Box>
           {[0, 1, 2, 3].map((i) => (
-            <Box key={i} className="vp-card" sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1.75 }}>
+            <Box key={i} className="vp-stream-row" sx={{ display: 'flex', alignItems: 'center', gap: 1.75 }}>
               <Skeleton variant="circular" width={48} height={48} />
               <Box sx={{ flex: 1 }}>
-                <Skeleton width="36%" height={20} />
-                <Skeleton width="24%" height={16} />
-                <Skeleton width="68%" height={16} sx={{ mt: 0.5 }} />
+                <Skeleton width="30%" height={18} />
+                <Skeleton width="18%" height={14} />
+                <Skeleton width="58%" height={14} sx={{ mt: 0.5 }} />
               </Box>
             </Box>
           ))}
@@ -331,15 +341,14 @@ export function ExplorePage() {
           }
         />
       ) : (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Box>
           {users.map((person) => (
             <Box
               key={person.id}
               component={Link}
               to={`/u/${encodeURIComponent(person.username)}`}
-              className="vp-card vp-card-interactive vp-anim-fade-up"
+              className="vp-stream-row vp-stream-row--hover vp-anim-fade-up"
               sx={{
-                p: 2,
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 1.75,

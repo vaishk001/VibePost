@@ -169,13 +169,13 @@ img {
 
 .vp-image-grid--1 .vp-image-tile {
   aspect-ratio: auto;
-  max-height: 500px;
+  max-height: 540px;
 }
 
 .vp-image-grid--1 .vp-image-tile img {
   width: 100%;
   height: auto;
-  max-height: 500px;
+  max-height: 540px;
   object-fit: cover;
   display: block;
 }

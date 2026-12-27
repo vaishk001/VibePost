@@ -104,18 +104,13 @@ export function FeedPage() {
 
       {/* Post composer or calm guest banner */}
       {isInitializing ? (
-        <Box sx={{ mb: 2 }}>
-          <PostCardSkeleton />
-        </Box>
+        <PostCardSkeleton />
       ) : isAuthenticated ? (
         <PostComposer />
       ) : (
         <Box
-          className="vp-card vp-anim-fade-up"
+          className="vp-stream-band vp-anim-fade-up"
           sx={{
-            px: { xs: 2, sm: 2.5 },
-            py: { xs: 2, sm: 2.25 },
-            mb: 2,
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             alignItems: { xs: 'flex-start', sm: 'center' },
@@ -161,7 +156,7 @@ export function FeedPage() {
 
       {/* Feed body */}
       {feedQuery.isLoading ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           <PostCardSkeleton withImage />
           <PostCardSkeleton />
           <PostCardSkeleton />
@@ -200,17 +195,15 @@ export function FeedPage() {
           }
         />
       ) : (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}
 
           {/* Infinite scroll sentinel */}
-          <Box ref={sentinelRef} sx={{ py: 2, textAlign: 'center' }}>
+          <Box ref={sentinelRef} sx={{ py: 3, textAlign: 'center' }}>
             {feedQuery.isFetchingNextPage ? (
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <PostCardSkeleton />
-              </Box>
+              <PostCardSkeleton />
             ) : feedQuery.hasNextPage ? (
               <Button
                 variant="outlined"

@@ -143,18 +143,18 @@ export function ProfilePage() {
   if (profileQuery.isLoading) {
     return (
       <Box>
-        <Box className="vp-card" sx={{ overflow: 'hidden', mb: 2.25 }}>
-          <Skeleton variant="rectangular" height={148} />
-          <Box sx={{ px: 3, pb: 3 }}>
+        <Box sx={{ borderBottom: '1px solid var(--vp-border)' }}>
+          <Skeleton variant="rectangular" height={152} />
+          <Box sx={{ px: { xs: 2, sm: 3.5 }, pb: 3 }}>
             <Skeleton
               variant="circular"
               width={96}
               height={96}
               sx={{ mt: '-48px', border: '4px solid var(--vp-surface)' }}
             />
-            <Skeleton width="38%" height={28} sx={{ mt: 1.5 }} />
-            <Skeleton width="22%" height={18} />
-            <Skeleton width="76%" height={18} sx={{ mt: 1.5 }} />
+            <Skeleton width="34%" height={26} sx={{ mt: 1.5 }} />
+            <Skeleton width="18%" height={16} />
+            <Skeleton width="66%" height={16} sx={{ mt: 1.5 }} />
           </Box>
         </Box>
         <PostCardSkeleton />
@@ -212,17 +212,17 @@ export function ProfilePage() {
         </Box>
       </header>
 
-      {/* Profile hero card */}
-      <Box className="vp-card vp-anim-fade-up" sx={{ overflow: 'hidden', mb: 2 }}>
+      {/* Flush profile hero spanning full center pane */}
+      <Box className="vp-anim-fade-up" sx={{ borderBottom: '1px solid var(--vp-border)' }}>
         <Box
           sx={{
-            height: { xs: 120, sm: 152 },
+            height: { xs: 120, sm: 156 },
             background: 'var(--vp-cover-gradient)',
             borderBottom: '1px solid var(--vp-border)',
           }}
         />
 
-        <Box sx={{ px: { xs: 2.25, sm: 3 }, pb: 2.75 }}>
+        <Box sx={{ px: { xs: 2, sm: 3.5 }, pb: 2.75 }}>
           <Box
             sx={{
               display: 'flex',
@@ -404,7 +404,7 @@ export function ProfilePage() {
 
       {/* User's posts */}
       {postsQuery.isLoading ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           <PostCardSkeleton withImage />
           <PostCardSkeleton />
         </Box>
@@ -439,12 +439,12 @@ export function ProfilePage() {
           }
         />
       ) : (
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box>
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}
 
-          <Box ref={sentinelRef} sx={{ py: 2, textAlign: 'center' }}>
+          <Box ref={sentinelRef} sx={{ py: 3, textAlign: 'center' }}>
             {postsQuery.isFetchingNextPage ? (
               <CircularProgress size={22} sx={{ color: 'var(--vp-primary)' }} />
             ) : postsQuery.hasNextPage ? (

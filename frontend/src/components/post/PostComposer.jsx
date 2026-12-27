@@ -152,10 +152,10 @@ export function PostComposer({
         }
         handleDrop(e);
       }}
-      className={`${inDialog ? '' : 'vp-card '}vp-composer-dropzone${isDragging ? ' is-dragging' : ''}`}
+      className={`${inDialog ? '' : 'vp-stream-row '}vp-composer-dropzone${isDragging ? ' is-dragging' : ''}`}
       sx={{
-        p: inDialog ? 0 : { xs: 2, sm: 2.5 },
-        mb: inDialog ? 0 : 2.25,
+        p: inDialog ? 0 : undefined,
+        mb: 0,
       }}
     >
       <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
