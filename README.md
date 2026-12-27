@@ -3,8 +3,8 @@
 A clean, modern, full-stack **MERN** social post platform built for the **3W – Full Stack Internship Assignment (Task 1: Mini Social Post Application)**, inspired by TaskPlanet's social feed and engineered with a refined, clutter-free user experience.
 
 - **Repository:** https://github.com/vaishk001/VibePost
-- **Live Frontend (Vercel):** *Pending deployment — see [Deployment Status & Setup](#deployment-guide)*
-- **Live Backend API (Render):** *Pending deployment — health endpoint `/api/v1/health`*
+- **Live Frontend (Vercel):** https://vibe-post-hazel.vercel.app
+- **Live Backend API (Render):** https://vibepost-api-pugr.onrender.com/api/v1 *(Health: `/health`)*
 - **Database:** MongoDB Atlas (**strictly two collections**: `users` and `posts`)
 - **Media Storage:** Cloudinary (real multipart uploads with automatic rollback & cleanup)
 
@@ -231,11 +231,12 @@ Open `http://localhost:5173`. In development, Vite proxies `/api` requests to `h
 
 ## Verification & Assignment Compliance
 
-### Verified Locally
+### Verified Live & Locally
+- **Live Production Smoke Test (Render + MongoDB Atlas + Cloudinary + Vercel CORS):** **22/22 passed** — health/CORS (`https://vibe-post-hazel.vercel.app`), signup/login/me/refresh rotation, empty post rejection (`400`), all 3 post types (text-only, image-only via Cloudinary, combined via Cloudinary), public feed, sorting (`newest`, `popular`, `most_commented`), relevance search, post edit/delete & ownership (`403`), 5x concurrent duplicate-like prevention (`likeCount: 1`), liked-by list saving usernames, comments CRUD & ownership, avatar upload/delete via Cloudinary, username rename cross-post sync, password change session revocation, `logout`, `logout-all`, and full test account cleanup (`200`).
 - `npm --prefix backend run check` — passed.
-- `npm --prefix backend test` — **9/9 integration tests passed** (auth, cookies, refresh rotation, logout-all, empty/spoofed/oversized uploads, honest `503` without Cloudinary, CRUD, ownership `403`, 10-way concurrent duplicate-like prevention, username sync, cursor pagination, password change revocation, account deletion cleanup, rate limiting `429`).
+- `npm --prefix backend test` — **9/9 integration tests passed**.
 - Targeted audit script — verified strict 24-hex ObjectId validation, `isLikedByMe` accuracy beyond `$slice: -10`, 11 post indexes + 5 user indexes, and **strictly 2 MongoDB collections** (`posts`, `users`).
-- `npm --prefix frontend run build` — passed cleanly (`1,149` modules, `15.68 kB` custom CSS / `4.18 kB` gzip).
+- `npm --prefix frontend run build` — passed cleanly (`1,151` modules, `14.53 kB` custom CSS / `3.87 kB` gzip).
 - Zero TailwindCSS confirmed across `frontend/` and `backend/`.
 
 ### Assignment Checklist & Bonus Criteria
@@ -252,6 +253,7 @@ Open `http://localhost:5173`. In development, Vite proxies `/api` requests to `h
 - [x] **Bonus 3 — Efficient pagination logic:** Keyset cursor pagination backed by compound indexes with `IntersectionObserver` infinite scrolling.
 - [x] **Bonus 4 — Well-structured and reusable code:** Modular controllers/services/validators on backend; reusable hooks, cache helpers, contexts, and UI components on frontend.
 - [x] **Bonus 5 — Code comments and best practices:** Strict Zod schemas, Helmet, CORS allowlist, magic-byte file checks, atomic updates, rate limiting, error boundary, zero committed secrets.
+- [x] **Live Deployment:** Frontend on Vercel, Backend on Render, Database on MongoDB Atlas, Media on Cloudinary — all verified live.
 
 ---
 
