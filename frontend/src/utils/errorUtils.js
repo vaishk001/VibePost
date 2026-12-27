@@ -5,6 +5,13 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
     return apiError.details[0].message || apiError.message || fallback;
   }
   if (apiError?.message) return apiError.message;
+
+  const status = error.response?.status;
+  // Vite dev proxy returns an empty 500/502/504 when the local Express backend is unreachable
+  if (status && [500, 502, 503, 504].includes(status) && !error.response?.data?.error) {
+    return 'Cannot reach the VibePost API server. Verify the backend is running and try again.';
+  }
+
   if (error.code === 'ECONNABORTED') return 'Request timed out. Please try again.';
   if (error.message === 'Network Error') {
     return 'Cannot reach the server. Check your connection and try again.';
@@ -33,4 +40,3 @@ export function getFieldErrors(error) {
 export function getErrorCode(error) {
   return error?.response?.data?.error?.code || null;
 }
-

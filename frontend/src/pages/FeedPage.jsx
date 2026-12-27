@@ -9,7 +9,6 @@ import {
   Tabs,
   Typography,
 } from '@mui/material';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
 import DynamicFeedRoundedIcon from '@mui/icons-material/DynamicFeedRounded';
@@ -54,24 +53,33 @@ export function FeedPage() {
 
   return (
     <Box sx={{ pt: { xs: 0, md: 0 } }}>
-      {/* Sticky header with sort filter tabs */}
+      {/* Subtle header bar with sort tabs */}
       <header className="vp-page-header">
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.75 }}>
-          <Typography
-            variant="h5"
-            sx={{
-              fontFamily: 'var(--vp-font-display)',
-              fontWeight: 800,
-              fontSize: '1.3rem',
-              letterSpacing: '-0.025em',
-              color: 'var(--vp-text-primary)',
-            }}
-          >
-            Feed
-          </Typography>
-          {feedQuery.isFetching && !feedQuery.isLoading && !feedQuery.isFetchingNextPage && (
-            <CircularProgress size={16} sx={{ color: 'var(--vp-primary)' }} />
-          )}
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+          <Box>
+            <Typography
+              variant="h5"
+              sx={{
+                fontFamily: 'var(--vp-font-display)',
+                fontWeight: 700,
+                fontSize: '1.22rem',
+                letterSpacing: '-0.02em',
+                color: 'var(--vp-text-primary)',
+              }}
+            >
+              Feed
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {posts.length > 0 && (
+              <Typography sx={{ fontSize: '0.78rem', color: 'var(--vp-text-tertiary)' }}>
+                {posts.length} loaded
+              </Typography>
+            )}
+            {feedQuery.isFetching && !feedQuery.isLoading && !feedQuery.isFetchingNextPage && (
+              <CircularProgress size={15} sx={{ color: 'var(--vp-primary)' }} />
+            )}
+          </Box>
         </Box>
 
         <Tabs
@@ -81,11 +89,10 @@ export function FeedPage() {
           scrollButtons="auto"
           aria-label="Sort feed"
           sx={{
-            minHeight: 42,
+            minHeight: 38,
             '& .MuiTabs-indicator': {
-              height: 3,
-              borderRadius: '3px 3px 0 0',
-              background: 'var(--vp-accent-gradient)',
+              height: 2,
+              backgroundColor: 'var(--vp-primary)',
             },
           }}
         >
@@ -95,9 +102,9 @@ export function FeedPage() {
         </Tabs>
       </header>
 
-      {/* Post composer or guest welcome banner */}
+      {/* Post composer or calm guest banner */}
       {isInitializing ? (
-        <Box sx={{ mb: 2.25 }}>
+        <Box sx={{ mb: 2 }}>
           <PostCardSkeleton />
         </Box>
       ) : isAuthenticated ? (
@@ -106,9 +113,9 @@ export function FeedPage() {
         <Box
           className="vp-card vp-anim-fade-up"
           sx={{
-            p: { xs: 2.5, sm: 3 },
-            mb: 2.25,
-            background: 'var(--vp-cover-gradient)',
+            px: { xs: 2, sm: 2.5 },
+            py: { xs: 2, sm: 2.25 },
+            mb: 2,
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             alignItems: { xs: 'flex-start', sm: 'center' },
@@ -117,26 +124,24 @@ export function FeedPage() {
           }}
         >
           <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.5 }}>
-              <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: 'var(--vp-primary)' }} />
-              <Typography
-                sx={{
-                  fontFamily: 'var(--vp-font-display)',
-                  fontWeight: 800,
-                  fontSize: '1.06rem',
-                  color: 'var(--vp-text-primary)',
-                }}
-              >
-                Welcome to VibePost
-              </Typography>
-            </Box>
-            <Typography variant="body2" sx={{ color: 'var(--vp-text-secondary)', maxWidth: 380 }}>
-              Browse the live stream freely, or create an account to publish photos, like, and reply.
+            <Typography
+              sx={{
+                fontFamily: 'var(--vp-font-display)',
+                fontWeight: 700,
+                fontSize: '0.96rem',
+                color: 'var(--vp-text-primary)',
+                mb: 0.3,
+              }}
+            >
+              Welcome to VibePost
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)', fontSize: '0.84rem' }}>
+              Browse the public stream, or sign in to create posts, like, and comment.
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', gap: 1, flexShrink: 0 }}>
             <Button component={Link} to="/signup" variant="contained" color="primary" size="small">
-              Sign up
+              Create account
             </Button>
             <Button
               component={Link}
@@ -146,7 +151,6 @@ export function FeedPage() {
               sx={{
                 borderColor: 'var(--vp-border-strong)',
                 color: 'var(--vp-text-primary)',
-                backgroundColor: 'var(--vp-card-glass)',
               }}
             >
               Sign in

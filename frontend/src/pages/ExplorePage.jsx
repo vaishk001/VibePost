@@ -149,9 +149,9 @@ export function ExplorePage() {
             variant="h5"
             sx={{
               fontFamily: 'var(--vp-font-display)',
-              fontWeight: 800,
-              fontSize: '1.3rem',
-              letterSpacing: '-0.025em',
+              fontWeight: 700,
+              fontSize: '1.22rem',
+              letterSpacing: '-0.02em',
               mb: 1.5,
             }}
           >
@@ -160,6 +160,7 @@ export function ExplorePage() {
 
           <TextField
             fullWidth
+            size="small"
             value={inputValue}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={
@@ -171,7 +172,7 @@ export function ExplorePage() {
             slotProps={{
               input: {
                 sx: {
-                  borderRadius: '9999px',
+                  borderRadius: '10px',
                   backgroundColor: 'var(--vp-surface)',
                 },
                 startAdornment: (
@@ -200,11 +201,10 @@ export function ExplorePage() {
           onChange={handleTabChange}
           aria-label="Explore sections"
           sx={{
-            minHeight: 42,
+            minHeight: 38,
             '& .MuiTabs-indicator': {
-              height: 3,
-              borderRadius: '3px 3px 0 0',
-              background: 'var(--vp-accent-gradient)',
+              height: 2,
+              backgroundColor: 'var(--vp-primary)',
             },
           }}
         >

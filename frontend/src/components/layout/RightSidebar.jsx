@@ -1,280 +1,59 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Box,
-  IconButton,
-  InputAdornment,
+  Button,
   Skeleton,
-  TextField,
   Typography,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
 import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
-import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined';
+import KeyboardOutlinedIcon from '@mui/icons-material/KeyboardOutlined';
+import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import { postApi } from '../../api/postApi';
 import { userApi } from '../../api/userApi';
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { formatCompactNumber, formatRelativeTime } from '../../utils/formatUtils';
 import { UserAvatar } from '../common/UserAvatar';
 
 export function RightSidebar() {
-  const navigate = useNavigate();
-  const [searchValue, setSearchValue] = useState('');
-  const [focused, setFocused] = useState(false);
-  const blurTimerRef = useRef(null);
-  const debouncedQuery = useDebouncedValue(searchValue.trim(), 300);
-
-  useEffect(() => () => {
-    if (blurTimerRef.current) clearTimeout(blurTimerRef.current);
-  }, []);
-
   const popularQuery = useQuery({
     queryKey: ['posts', 'popular-widget'],
     queryFn: () => postApi.listPosts({ sort: 'popular', limit: 3 }),
     staleTime: 60_000,
+    retry: 0,
   });
 
   const peopleQuery = useQuery({
     queryKey: ['users', 'suggested-widget'],
     queryFn: () => userApi.searchUsers({ limit: 5 }),
     staleTime: 60_000,
+    retry: 0,
   });
 
-  const quickUsersQuery = useQuery({
-    queryKey: ['users', 'quick-search', debouncedQuery],
-    queryFn: () => userApi.searchUsers({ q: debouncedQuery, limit: 4 }),
-    enabled: debouncedQuery.length >= 2,
+  const healthQuery = useQuery({
+    queryKey: ['health'],
+    queryFn: () => postApi.health(),
     staleTime: 30_000,
+    retry: 0,
+    refetchInterval: 60_000,
   });
-
-  const quickPostsQuery = useQuery({
-    queryKey: ['posts', 'quick-search', debouncedQuery],
-    queryFn: () => postApi.listPosts({ q: debouncedQuery, sort: 'relevance', limit: 3 }),
-    enabled: debouncedQuery.length >= 2,
-    staleTime: 30_000,
-  });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const q = searchValue.trim();
-    setFocused(false);
-    if (q) {
-      navigate(`/explore?q=${encodeURIComponent(q)}`);
-    } else {
-      navigate('/explore');
-    }
-  };
 
   const popularPosts = popularQuery.data?.posts || [];
   const people = peopleQuery.data?.users || [];
-  const showDropdown = focused && debouncedQuery.length >= 2;
-  const quickUsers = quickUsersQuery.data?.users || [];
-  const quickPosts = quickPostsQuery.data?.posts || [];
+  const health = healthQuery.data;
+  const apiOnline = health?.status === 'ok';
 
   return (
-    <aside className="vp-right-rail" aria-label="Discovery sidebar">
-      {/* Live search */}
-      <Box sx={{ position: 'relative' }} component="form" onSubmit={handleSubmit}>
-        <TextField
-          fullWidth
-          size="small"
-          placeholder="Search posts or people…"
-          value={searchValue}
-          onChange={(e) => setSearchValue(e.target.value)}
-          onFocus={() => {
-            if (blurTimerRef.current) clearTimeout(blurTimerRef.current);
-            setFocused(true);
-          }}
-          onBlur={() => {
-            blurTimerRef.current = setTimeout(() => setFocused(false), 180);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setFocused(false);
-          }}
-          inputProps={{ 'aria-label': 'Search posts or people' }}
-          slotProps={{
-            input: {
-              sx: {
-                borderRadius: '9999px',
-                backgroundColor: 'var(--vp-surface)',
-                pr: searchValue ? 1 : 1.5,
-              },
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchRoundedIcon sx={{ fontSize: 19, color: 'var(--vp-text-tertiary)' }} />
-                </InputAdornment>
-              ),
-              endAdornment: searchValue ? (
-                <InputAdornment position="end">
-                  <IconButton
-                    size="small"
-                    aria-label="Clear search"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => setSearchValue('')}
-                  >
-                    <CloseRoundedIcon sx={{ fontSize: 16 }} />
-                  </IconButton>
-                </InputAdornment>
-              ) : null,
-            },
-          }}
-        />
-
-        {showDropdown && (
-          <Box
-            className="vp-card vp-anim-scale-in"
-            sx={{
-              position: 'absolute',
-              top: 'calc(100% + 8px)',
-              left: 0,
-              right: 0,
-              zIndex: 50,
-              boxShadow: 'var(--vp-shadow-lg)',
-              overflow: 'hidden',
-              maxHeight: 380,
-              overflowY: 'auto',
-            }}
-          >
-            {quickUsersQuery.isLoading || quickPostsQuery.isLoading ? (
-              <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <Skeleton height={34} />
-                <Skeleton height={34} />
-              </Box>
-            ) : quickUsers.length === 0 && quickPosts.length === 0 ? (
-              <Box sx={{ p: 2.25, textAlign: 'center' }}>
-                <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)' }}>
-                  No matches for &ldquo;{debouncedQuery}&rdquo;. Press Enter to explore.
-                </Typography>
-              </Box>
-            ) : (
-              <Box sx={{ py: 1 }}>
-                {quickUsers.length > 0 && (
-                  <Box sx={{ px: 1 }}>
-                    <Typography
-                      sx={{
-                        px: 1.25,
-                        py: 0.5,
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        color: 'var(--vp-text-tertiary)',
-                      }}
-                    >
-                      People
-                    </Typography>
-                    {quickUsers.map((person) => (
-                      <Box
-                        key={person.id}
-                        component={Link}
-                        to={`/u/${encodeURIComponent(person.username)}`}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 1.25,
-                          px: 1.25,
-                          py: 0.85,
-                          borderRadius: '12px',
-                          '&:hover': { backgroundColor: 'var(--vp-surface-hover)' },
-                        }}
-                      >
-                        <UserAvatar user={person} size={32} />
-                        <Box sx={{ minWidth: 0 }}>
-                          <Typography noWrap sx={{ fontSize: '0.86rem', fontWeight: 600 }}>
-                            {person.displayName || person.username}
-                          </Typography>
-                          <Typography noWrap sx={{ fontSize: '0.76rem', color: 'var(--vp-text-tertiary)' }}>
-                            @{person.username}
-                          </Typography>
-                        </Box>
-                      </Box>
-                    ))}
-                  </Box>
-                )}
-
-                {quickPosts.length > 0 && (
-                  <Box sx={{ px: 1, mt: quickUsers.length > 0 ? 1 : 0 }}>
-                    <Typography
-                      sx={{
-                        px: 1.25,
-                        py: 0.5,
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        color: 'var(--vp-text-tertiary)',
-                      }}
-                    >
-                      Posts
-                    </Typography>
-                    {quickPosts.map((post) => (
-                      <Box
-                        key={post.id}
-                        component={Link}
-                        to={`/posts/${post.id}`}
-                        sx={{
-                          display: 'block',
-                          px: 1.25,
-                          py: 0.85,
-                          borderRadius: '12px',
-                          '&:hover': { backgroundColor: 'var(--vp-surface-hover)' },
-                        }}
-                      >
-                        <Typography sx={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--vp-text-tertiary)' }}>
-                          @{post.author.username}
-                        </Typography>
-                        <Typography noWrap sx={{ fontSize: '0.85rem', color: 'var(--vp-text-primary)' }}>
-                          {post.text || 'Photo post'}
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Box>
-                )}
-
-                <Box
-                  component="button"
-                  type="submit"
-                  sx={{
-                    width: '100%',
-                    border: 0,
-                    borderTop: '1px solid var(--vp-divider)',
-                    mt: 0.75,
-                    py: 1.1,
-                    px: 2,
-                    textAlign: 'left',
-                    background: 'transparent',
-                    color: 'var(--vp-primary)',
-                    fontSize: '0.84rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    '&:hover': { backgroundColor: 'var(--vp-primary-soft)' },
-                  }}
-                >
-                  See all results for &ldquo;{debouncedQuery}&rdquo;
-                </Box>
-              </Box>
-            )}
-          </Box>
-        )}
-      </Box>
-
-      {/* Popular posts widget */}
-      <Box className="vp-card" sx={{ p: 2.25 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <TrendingUpRoundedIcon sx={{ fontSize: 19, color: 'var(--vp-primary)' }} />
-            <Typography
-              sx={{
-                fontFamily: 'var(--vp-font-display)',
-                fontWeight: 700,
-                fontSize: '0.96rem',
-                color: 'var(--vp-text-primary)',
-              }}
-            >
+    <aside className="vp-right-rail" aria-label="Details and discovery">
+      {/* Popular posts */}
+      <Box className="vp-card" sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
+            <TrendingUpRoundedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
+            <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
               Popular now
             </Typography>
           </Box>
@@ -282,31 +61,46 @@ export function RightSidebar() {
             component={Link}
             to="/explore?sort=popular"
             sx={{
-              fontSize: '0.78rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               color: 'var(--vp-primary)',
               '&:hover': { textDecoration: 'underline' },
             }}
           >
-            See all
+            View all
           </Typography>
         </Box>
 
         {popularQuery.isLoading ? (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
             {[0, 1, 2].map((i) => (
               <Box key={i}>
-                <Skeleton width="45%" height={16} />
-                <Skeleton width="92%" height={20} />
+                <Skeleton width="42%" height={14} />
+                <Skeleton width="90%" height={18} />
               </Box>
             ))}
           </Box>
+        ) : popularQuery.isError ? (
+          <Box sx={{ py: 0.5 }}>
+            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 1 }}>
+              Unable to load popular posts while the API is offline.
+            </Typography>
+            <Button
+              size="small"
+              variant="text"
+              startIcon={<RefreshRoundedIcon sx={{ fontSize: 15 }} />}
+              onClick={() => popularQuery.refetch()}
+              sx={{ p: 0, minWidth: 'auto', fontSize: '0.76rem' }}
+            >
+              Retry
+            </Button>
+          </Box>
         ) : popularPosts.length === 0 ? (
-          <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)', fontSize: '0.84rem' }}>
-            Once members start sharing, the top posts will surface here.
+          <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', lineHeight: 1.5 }}>
+            Top posts will surface here once members start sharing.
           </Typography>
         ) : (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
             {popularPosts.map((post) => (
               <Box
                 key={post.id}
@@ -314,29 +108,28 @@ export function RightSidebar() {
                 to={`/posts/${post.id}`}
                 sx={{
                   display: 'flex',
-                  gap: 1.25,
-                  p: 1,
-                  mx: -1,
-                  borderRadius: '12px',
-                  transition: 'background-color 0.16s ease',
+                  gap: 1.1,
+                  p: 0.85,
+                  mx: -0.85,
+                  borderRadius: '8px',
+                  transition: 'background-color 0.14s ease',
                   '&:hover': { backgroundColor: 'var(--vp-surface-hover)' },
                 }}
               >
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.35 }}>
-                    <UserAvatar user={post.author} size={20} />
-                    <Typography noWrap sx={{ fontSize: '0.77rem', fontWeight: 600, color: 'var(--vp-text-secondary)' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.65, mb: 0.25 }}>
+                    <UserAvatar user={post.author} size={18} />
+                    <Typography noWrap sx={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--vp-text-secondary)' }}>
                       @{post.author.username}
                     </Typography>
-                    <Typography sx={{ fontSize: '0.72rem', color: 'var(--vp-text-tertiary)' }}>
+                    <Typography sx={{ fontSize: '0.7rem', color: 'var(--vp-text-tertiary)' }}>
                       · {formatRelativeTime(post.createdAt)}
                     </Typography>
                   </Box>
                   <Typography
                     sx={{
-                      fontSize: '0.855rem',
+                      fontSize: '0.82rem',
                       color: 'var(--vp-text-primary)',
-                      fontWeight: 500,
                       lineHeight: 1.38,
                       display: '-webkit-box',
                       WebkitLineClamp: 2,
@@ -346,13 +139,13 @@ export function RightSidebar() {
                   >
                     {post.text || `${post.images?.length || 1} photo${post.images?.length === 1 ? '' : 's'} shared`}
                   </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mt: 0.6 }}>
-                    <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.4, color: 'var(--vp-text-tertiary)', fontSize: '0.75rem' }}>
-                      <FavoriteRoundedIcon sx={{ fontSize: 13, color: post.likeCount > 0 ? 'var(--vp-accent-rose)' : 'inherit' }} />
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mt: 0.45 }}>
+                    <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.35, color: 'var(--vp-text-tertiary)', fontSize: '0.72rem' }}>
+                      <FavoriteRoundedIcon sx={{ fontSize: 12, color: post.likeCount > 0 ? 'var(--vp-accent-rose)' : 'inherit' }} />
                       {formatCompactNumber(post.likeCount)}
                     </Box>
-                    <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.4, color: 'var(--vp-text-tertiary)', fontSize: '0.75rem' }}>
-                      <ChatBubbleOutlineRoundedIcon sx={{ fontSize: 13 }} />
+                    <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.35, color: 'var(--vp-text-tertiary)', fontSize: '0.72rem' }}>
+                      <ChatBubbleOutlineRoundedIcon sx={{ fontSize: 12 }} />
                       {formatCompactNumber(post.commentCount)}
                     </Box>
                   </Box>
@@ -364,9 +157,9 @@ export function RightSidebar() {
                     alt=""
                     loading="lazy"
                     sx={{
-                      width: 54,
-                      height: 54,
-                      borderRadius: '10px',
+                      width: 48,
+                      height: 48,
+                      borderRadius: '7px',
                       objectFit: 'cover',
                       flexShrink: 0,
                       border: '1px solid var(--vp-border)',
@@ -379,27 +172,20 @@ export function RightSidebar() {
         )}
       </Box>
 
-      {/* People widget */}
-      <Box className="vp-card" sx={{ p: 2.25 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <GroupsRoundedIcon sx={{ fontSize: 19, color: 'var(--vp-primary)' }} />
-            <Typography
-              sx={{
-                fontFamily: 'var(--vp-font-display)',
-                fontWeight: 700,
-                fontSize: '0.96rem',
-                color: 'var(--vp-text-primary)',
-              }}
-            >
-              People on VibePost
+      {/* People on VibePost */}
+      <Box className="vp-card" sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
+            <GroupsOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
+            <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
+              People
             </Typography>
           </Box>
           <Typography
             component={Link}
             to="/explore?tab=people"
             sx={{
-              fontSize: '0.78rem',
+              fontSize: '0.75rem',
               fontWeight: 600,
               color: 'var(--vp-primary)',
               '&:hover': { textDecoration: 'underline' },
@@ -410,23 +196,38 @@ export function RightSidebar() {
         </Box>
 
         {peopleQuery.isLoading ? (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.1 }}>
             {[0, 1, 2].map((i) => (
-              <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-                <Skeleton variant="circular" width={36} height={36} />
+              <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: 1.1 }}>
+                <Skeleton variant="circular" width={32} height={32} />
                 <Box sx={{ flex: 1 }}>
-                  <Skeleton width="60%" height={16} />
-                  <Skeleton width="40%" height={14} />
+                  <Skeleton width="58%" height={14} />
+                  <Skeleton width="38%" height={12} />
                 </Box>
               </Box>
             ))}
           </Box>
+        ) : peopleQuery.isError ? (
+          <Box sx={{ py: 0.5 }}>
+            <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', mb: 1 }}>
+              Unable to load members while the API is offline.
+            </Typography>
+            <Button
+              size="small"
+              variant="text"
+              startIcon={<RefreshRoundedIcon sx={{ fontSize: 15 }} />}
+              onClick={() => peopleQuery.refetch()}
+              sx={{ p: 0, minWidth: 'auto', fontSize: '0.76rem' }}
+            >
+              Retry
+            </Button>
+          </Box>
         ) : people.length === 0 ? (
-          <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)', fontSize: '0.84rem' }}>
+          <Typography sx={{ fontSize: '0.8rem', color: 'var(--vp-text-tertiary)', lineHeight: 1.5 }}>
             New community profiles will appear here as people join.
           </Typography>
         ) : (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.4 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25 }}>
             {people.map((person) => (
               <Box
                 key={person.id}
@@ -435,36 +236,20 @@ export function RightSidebar() {
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 1.25,
-                  p: 0.9,
-                  mx: -0.9,
-                  borderRadius: '12px',
-                  transition: 'background-color 0.16s ease',
+                  gap: 1.1,
+                  p: 0.75,
+                  mx: -0.75,
+                  borderRadius: '8px',
+                  transition: 'background-color 0.14s ease',
                   '&:hover': { backgroundColor: 'var(--vp-surface-hover)' },
                 }}
               >
-                <UserAvatar user={person} size={38} />
+                <UserAvatar user={person} size={32} />
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Typography
-                    noWrap
-                    sx={{
-                      fontFamily: 'var(--vp-font-display)',
-                      fontWeight: 700,
-                      fontSize: '0.87rem',
-                      color: 'var(--vp-text-primary)',
-                      lineHeight: 1.25,
-                    }}
-                  >
+                  <Typography noWrap sx={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--vp-text-primary)', lineHeight: 1.25 }}>
                     {person.displayName || person.username}
                   </Typography>
-                  <Typography
-                    noWrap
-                    sx={{
-                      fontSize: '0.78rem',
-                      color: 'var(--vp-text-tertiary)',
-                      lineHeight: 1.25,
-                    }}
-                  >
+                  <Typography noWrap sx={{ fontSize: '0.74rem', color: 'var(--vp-text-tertiary)', lineHeight: 1.25 }}>
                     @{person.username}
                   </Typography>
                 </Box>
@@ -474,13 +259,120 @@ export function RightSidebar() {
         )}
       </Box>
 
-      {/* Subtle footer */}
-      <Box sx={{ px: 1 }}>
-        <Typography variant="caption" sx={{ color: 'var(--vp-text-tertiary)', lineHeight: 1.6, display: 'block' }}>
-          VibePost · Real conversations, zero noise.
-        </Typography>
+      {/* Live System Status (real /api/v1/health data) */}
+      <Box className="vp-card" sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
+            <MonitorHeartOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
+            <Typography sx={{ fontWeight: 600, fontSize: '0.86rem', color: 'var(--vp-text-primary)' }}>
+              System status
+            </Typography>
+          </Box>
+          {healthQuery.isError && (
+            <Button
+              size="small"
+              variant="text"
+              onClick={() => healthQuery.refetch()}
+              sx={{ p: 0, minWidth: 'auto', fontSize: '0.74rem' }}
+            >
+              Check
+            </Button>
+          )}
+        </Box>
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.85, fontSize: '0.79rem' }}>
+          {[
+            {
+              label: 'API server',
+              ok: apiOnline,
+              text: healthQuery.isLoading ? 'Checking…' : apiOnline ? 'Online' : 'Offline',
+            },
+            {
+              label: 'Database',
+              ok: health?.database?.readyState === 1,
+              text: healthQuery.isLoading
+                ? 'Checking…'
+                : health?.database?.readyState === 1
+                  ? 'Connected'
+                  : 'Unavailable',
+            },
+            {
+              label: 'Media uploads',
+              ok: Boolean(health?.cloudinaryConfigured),
+              text: healthQuery.isLoading
+                ? 'Checking…'
+                : health
+                  ? health.cloudinaryConfigured
+                    ? 'Ready'
+                    : 'Not configured'
+                  : 'Unavailable',
+            },
+          ].map((row) => (
+            <Box key={row.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Typography sx={{ fontSize: '0.79rem', color: 'var(--vp-text-secondary)' }}>
+                {row.label}
+              </Typography>
+              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.65 }}>
+                <Box
+                  sx={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: '50%',
+                    backgroundColor: healthQuery.isLoading
+                      ? 'var(--vp-text-tertiary)'
+                      : row.ok
+                        ? 'var(--vp-success)'
+                        : 'var(--vp-danger)',
+                  }}
+                />
+                <Typography
+                  sx={{
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    color: healthQuery.isLoading
+                      ? 'var(--vp-text-tertiary)'
+                      : row.ok
+                        ? 'var(--vp-success)'
+                        : 'var(--vp-text-tertiary)',
+                  }}
+                >
+                  {row.text}
+                </Typography>
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      {/* Keyboard shortcuts */}
+      <Box className="vp-card" sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9, mb: 1.1 }}>
+          <KeyboardOutlinedIcon sx={{ fontSize: 17, color: 'var(--vp-text-tertiary)' }} />
+          <Typography sx={{ fontWeight: 600, fontSize: '0.84rem', color: 'var(--vp-text-primary)' }}>
+            Shortcuts
+          </Typography>
+        </Box>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.7 }}>
+          {[
+            { label: 'Focus search', keys: ['/'] },
+            { label: 'Quick search', keys: ['Ctrl', 'K'] },
+            { label: 'Submit post', keys: ['Ctrl', 'Enter'] },
+          ].map((item) => (
+            <Box key={item.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Typography sx={{ fontSize: '0.78rem', color: 'var(--vp-text-tertiary)' }}>
+                {item.label}
+              </Typography>
+              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.4 }}>
+                {item.keys.map((k) => (
+                  <span key={k} className="vp-kbd">
+                    {k}
+                  </span>
+                ))}
+              </Box>
+            </Box>
+          ))}
+        </Box>
       </Box>
     </aside>
   );
 }
-

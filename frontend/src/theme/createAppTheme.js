@@ -5,86 +5,86 @@ export function createAppTheme(mode = 'light') {
 
   const palette = isDark
     ? {
-        mode: 'dark',
-        primary: {
-          main: '#818CF8',
-          light: '#A5B4FC',
-          dark: '#6366F1',
-          contrastText: '#0F172A',
-        },
-        secondary: {
-          main: '#FB7185',
-          light: '#FDA4AF',
-          dark: '#F43F5E',
-          contrastText: '#0F172A',
-        },
-        success: { main: '#34D399' },
-        warning: { main: '#FBBF24' },
-        error: { main: '#FB7185' },
-        background: {
-          default: '#080B12',
-          paper: '#111622',
-        },
-        text: {
-          primary: '#F1F5F9',
-          secondary: '#94A3B8',
-        },
-        divider: 'rgba(148, 163, 184, 0.14)',
-      }
+      mode: 'dark',
+      primary: {
+        main: '#7C93E8',
+        light: '#9AAEF0',
+        dark: '#5C74D6',
+        contrastText: '#FFFFFF',
+      },
+      secondary: {
+        main: '#E66B81',
+        light: '#EE8F9F',
+        dark: '#C94E66',
+        contrastText: '#FFFFFF',
+      },
+      success: { main: '#34C38F' },
+      warning: { main: '#E0A442' },
+      error: { main: '#E66B81' },
+      background: {
+        default: '#0E1116',
+        paper: '#141820',
+      },
+      text: {
+        primary: '#E8ECF2',
+        secondary: '#9CA7B8',
+      },
+      divider: 'rgba(255, 255, 255, 0.08)',
+    }
     : {
-        mode: 'light',
-        primary: {
-          main: '#4F46E5',
-          light: '#6366F1',
-          dark: '#4338CA',
-          contrastText: '#FFFFFF',
-        },
-        secondary: {
-          main: '#F43F5E',
-          light: '#FB7185',
-          dark: '#E11D48',
-          contrastText: '#FFFFFF',
-        },
-        success: { main: '#059669' },
-        warning: { main: '#D97706' },
-        error: { main: '#E11D48' },
-        background: {
-          default: '#F6F7FB',
-          paper: '#FFFFFF',
-        },
-        text: {
-          primary: '#0F172A',
-          secondary: '#526074',
-        },
-        divider: 'rgba(15, 23, 42, 0.08)',
-      };
+      mode: 'light',
+      primary: {
+        main: '#3B52B8',
+        light: '#5A6FCC',
+        dark: '#2F449E',
+        contrastText: '#FFFFFF',
+      },
+      secondary: {
+        main: '#D94660',
+        light: '#E46E83',
+        dark: '#BA2F48',
+        contrastText: '#FFFFFF',
+      },
+      success: { main: '#0D9468' },
+      warning: { main: '#C27803' },
+      error: { main: '#C83349' },
+      background: {
+        default: '#F6F7F9',
+        paper: '#FFFFFF',
+      },
+      text: {
+        primary: '#141821',
+        secondary: '#4A5365',
+      },
+      divider: '#E6E9EF',
+    };
 
   return createTheme({
     palette,
     shape: {
-      borderRadius: 14,
+      borderRadius: 10,
     },
     typography: {
       fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       h1: {
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-        fontWeight: 800,
-        letterSpacing: '-0.03em',
+        fontWeight: 700,
+        letterSpacing: '-0.025em',
       },
       h2: {
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-        fontWeight: 800,
-        letterSpacing: '-0.025em',
+        fontWeight: 700,
+        letterSpacing: '-0.02em',
       },
       h3: {
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
         fontWeight: 700,
-        letterSpacing: '-0.02em',
+        letterSpacing: '-0.018em',
       },
       h4: {
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
         fontWeight: 700,
-        letterSpacing: '-0.02em',
+        letterSpacing: '-0.018em',
       },
       h5: {
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
@@ -100,10 +100,10 @@ export function createAppTheme(mode = 'light') {
         fontWeight: 600,
       },
       button: {
-        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+        fontFamily: "'Inter', sans-serif",
         fontWeight: 600,
         textTransform: 'none',
-        letterSpacing: '-0.008em',
+        letterSpacing: '-0.005em',
       },
     },
     components: {
@@ -121,28 +121,20 @@ export function createAppTheme(mode = 'light') {
         },
         styleOverrides: {
           root: {
-            borderRadius: 9999,
-            padding: '8px 18px',
-            transition: 'all 0.18s cubic-bezier(0.22, 1, 0.36, 1)',
+            borderRadius: 9,
+            padding: '7px 15px',
+            fontSize: '0.875rem',
+            transition: 'background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease',
           },
           containedPrimary: {
-            background: isDark
-              ? 'linear-gradient(135deg, #6366F1 0%, #818CF8 100%)'
-              : 'linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)',
+            backgroundColor: isDark ? '#4F65C7' : '#3B52B8',
             color: '#FFFFFF',
-            boxShadow: isDark
-              ? '0 8px 20px -8px rgba(99, 102, 241, 0.6)'
-              : '0 8px 20px -8px rgba(79, 70, 229, 0.52)',
             '&:hover': {
-              background: isDark
-                ? 'linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)'
-                : 'linear-gradient(135deg, #4338CA 0%, #4F46E5 100%)',
-              transform: 'translateY(-1px)',
+              backgroundColor: isDark ? '#5C73D6' : '#2F449E',
             },
             '&.Mui-disabled': {
-              background: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)',
-              color: isDark ? 'rgba(241, 245, 249, 0.36)' : 'rgba(15, 23, 42, 0.34)',
-              boxShadow: 'none',
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(20, 24, 33, 0.08)',
+              color: isDark ? 'rgba(232, 236, 242, 0.34)' : 'rgba(20, 24, 33, 0.34)',
             },
           },
         },
@@ -157,22 +149,22 @@ export function createAppTheme(mode = 'light') {
       MuiDialog: {
         styleOverrides: {
           paper: {
-            borderRadius: 22,
+            borderRadius: 16,
             border: `1px solid ${palette.divider}`,
             boxShadow: isDark
-              ? '0 28px 70px -16px rgba(0, 0, 0, 0.78)'
-              : '0 28px 70px -16px rgba(15, 23, 42, 0.22)',
+              ? '0 24px 56px -16px rgba(0, 0, 0, 0.72)'
+              : '0 20px 48px -16px rgba(16, 24, 40, 0.18)',
           },
         },
       },
       MuiMenu: {
         styleOverrides: {
           paper: {
-            borderRadius: 16,
+            borderRadius: 12,
             border: `1px solid ${palette.divider}`,
             boxShadow: isDark
-              ? '0 16px 40px -10px rgba(0, 0, 0, 0.68)'
-              : '0 16px 40px -10px rgba(15, 23, 42, 0.16)',
+              ? '0 14px 34px -10px rgba(0, 0, 0, 0.65)'
+              : '0 12px 28px -10px rgba(16, 24, 40, 0.14)',
             minWidth: 184,
             padding: '4px 0',
           },
@@ -181,10 +173,10 @@ export function createAppTheme(mode = 'light') {
       MuiMenuItem: {
         styleOverrides: {
           root: {
-            borderRadius: 10,
-            margin: '2px 6px',
-            padding: '9px 12px',
-            fontSize: '0.9rem',
+            borderRadius: 8,
+            margin: '2px 5px',
+            padding: '8px 11px',
+            fontSize: '0.875rem',
             fontWeight: 500,
             gap: 10,
           },
@@ -193,20 +185,21 @@ export function createAppTheme(mode = 'light') {
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: 14,
-            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.025)' : 'rgba(15, 23, 42, 0.018)',
-            transition: 'box-shadow 0.18s ease, background-color 0.18s ease',
+            borderRadius: 10,
+            backgroundColor: isDark ? '#1B202B' : '#F6F7F9',
+            fontSize: '0.9rem',
+            transition: 'background-color 0.15s ease, box-shadow 0.15s ease',
             '& .MuiOutlinedInput-notchedOutline': {
               borderColor: palette.divider,
             },
             '&:hover .MuiOutlinedInput-notchedOutline': {
-              borderColor: isDark ? 'rgba(148, 163, 184, 0.3)' : 'rgba(15, 23, 42, 0.2)',
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.18)' : '#CBD2DE',
             },
             '&.Mui-focused': {
-              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#FFFFFF',
+              backgroundColor: isDark ? '#141820' : '#FFFFFF',
               boxShadow: isDark
-                ? '0 0 0 3px rgba(129, 140, 248, 0.18)'
-                : '0 0 0 3px rgba(79, 70, 229, 0.12)',
+                ? '0 0 0 3px rgba(124, 147, 232, 0.16)'
+                : '0 0 0 3px rgba(59, 82, 184, 0.1)',
             },
           },
         },
@@ -215,33 +208,32 @@ export function createAppTheme(mode = 'light') {
         styleOverrides: {
           root: {
             textTransform: 'none',
-            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+            fontFamily: "'Inter', sans-serif",
             fontWeight: 600,
-            fontSize: '0.92rem',
-            minHeight: 44,
-            padding: '10px 14px',
+            fontSize: '0.875rem',
+            minHeight: 40,
+            padding: '8px 14px',
           },
         },
       },
       MuiTooltip: {
         styleOverrides: {
           tooltip: {
-            borderRadius: 10,
-            fontSize: '0.76rem',
-            fontWeight: 600,
-            backgroundColor: isDark ? '#1E293B' : '#0F172A',
-            padding: '6px 10px',
+            borderRadius: 7,
+            fontSize: '0.74rem',
+            fontWeight: 500,
+            backgroundColor: isDark ? '#232938' : '#141821',
+            padding: '5px 9px',
           },
         },
       },
       MuiSkeleton: {
         styleOverrides: {
           root: {
-            backgroundColor: isDark ? 'rgba(148, 163, 184, 0.11)' : 'rgba(15, 23, 42, 0.065)',
+            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(20, 24, 33, 0.06)',
           },
         },
       },
     },
   });
 }
-

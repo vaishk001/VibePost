@@ -310,12 +310,12 @@ export function PostComposer({
                 variant={uploadProgress < 100 ? 'determinate' : 'indeterminate'}
                 value={uploadProgress}
                 sx={{
-                  height: 6,
+                  height: 5,
                   borderRadius: 9999,
                   backgroundColor: 'var(--vp-primary-soft)',
                   '& .MuiLinearProgress-bar': {
                     borderRadius: 9999,
-                    background: 'var(--vp-accent-gradient)',
+                    backgroundColor: 'var(--vp-primary)',
                   },
                 }}
               />

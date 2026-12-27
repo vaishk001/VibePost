@@ -26,7 +26,7 @@ export function AppThemeProvider({ children }) {
     document.documentElement.style.colorScheme = mode;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', mode === 'dark' ? '#080B12' : '#4F46E5');
+      meta.setAttribute('content', mode === 'dark' ? '#0E1116' : '#3B52B8');
     }
     try {
       localStorage.setItem(STORAGE_KEY, mode);

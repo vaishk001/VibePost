@@ -53,3 +53,4 @@ services:
         value: 4
       - key: CORS_ORIGINS
         sync: false
+

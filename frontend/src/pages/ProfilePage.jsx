@@ -391,9 +391,8 @@ export function ProfilePage() {
             px: { xs: 1.5, sm: 2.5 },
             borderTop: '1px solid var(--vp-divider)',
             '& .MuiTabs-indicator': {
-              height: 3,
-              borderRadius: '3px 3px 0 0',
-              background: 'var(--vp-accent-gradient)',
+              height: 2,
+              backgroundColor: 'var(--vp-primary)',
             },
           }}
         >

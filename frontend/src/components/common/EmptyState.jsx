@@ -17,14 +17,15 @@ export function EmptyState({ icon, title, description, action, compact = false }
       {icon && (
         <Box
           sx={{
-            width: compact ? 46 : 60,
-            height: compact ? 46 : 60,
-            borderRadius: '18px',
+            width: compact ? 44 : 52,
+            height: compact ? 44 : 52,
+            borderRadius: '14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: 'var(--vp-primary-soft)',
-            color: 'var(--vp-primary)',
+            backgroundColor: 'var(--vp-surface-muted)',
+            border: '1px solid var(--vp-border)',
+            color: 'var(--vp-text-secondary)',
             mb: 0.5,
           }}
         >

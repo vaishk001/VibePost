@@ -1,28 +1,28 @@
 import { Link } from 'react-router-dom';
 import { Box, IconButton, Typography, useMediaQuery } from '@mui/material';
-import LightModeRoundedIcon from '@mui/icons-material/LightModeRounded';
-import DarkModeRoundedIcon from '@mui/icons-material/DarkModeRounded';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
-import PhotoLibraryRoundedIcon from '@mui/icons-material/PhotoLibraryRounded';
-import ForumRoundedIcon from '@mui/icons-material/ForumRounded';
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import { BrandLogo } from '../common/BrandLogo';
 import { useThemeMode } from '../../context/ThemeContext';
 
 const HIGHLIGHTS = [
   {
-    icon: <BoltRoundedIcon sx={{ fontSize: 19 }} />,
+    icon: <BoltRoundedIcon sx={{ fontSize: 18 }} />,
     title: 'Instant interactions',
-    text: 'Like and comment with immediate visual feedback backed by atomic updates.',
+    text: 'Likes and comments reflect immediately with automatic rollback on failure.',
   },
   {
-    icon: <PhotoLibraryRoundedIcon sx={{ fontSize: 19 }} />,
-    title: 'Rich photo stories',
-    text: 'Share up to four crisp images per post with live previews and a full-screen viewer.',
+    icon: <PhotoLibraryOutlinedIcon sx={{ fontSize: 18 }} />,
+    title: 'Photo & text posts',
+    text: 'Share text, up to four images, or both with live previews and a lightbox viewer.',
   },
   {
-    icon: <ForumRoundedIcon sx={{ fontSize: 19 }} />,
-    title: 'Signal over clutter',
-    text: 'A calm, refined timeline built around real voices and thoughtful discovery.',
+    icon: <ForumOutlinedIcon sx={{ fontSize: 18 }} />,
+    title: 'Quiet, focused feed',
+    text: 'Search, sort, and browse real conversations without visual clutter.',
   },
 ];
 
@@ -32,56 +32,41 @@ export function AuthShell({ children }) {
 
   return (
     <div className="vp-auth-shell">
-      {/* Editorial brand panel (desktop) */}
+      {/* Subtle editorial left panel */}
       <div className="vp-auth-showcase">
-        <div className="vp-auth-orb vp-auth-orb--1" />
-        <div className="vp-auth-orb vp-auth-orb--2" />
-
-        <Box sx={{ position: 'relative', zIndex: 1 }}>
+        <Box>
           <Link to="/" aria-label="Back to VibePost feed">
-            <BrandLogo size={40} wordmarkClassName="" />
+            <BrandLogo size={32} wordmarkClassName="" />
           </Link>
         </Box>
 
-        <Box sx={{ position: 'relative', zIndex: 1, maxWidth: 460, my: 'auto', py: 5 }}>
+        <Box sx={{ maxWidth: 430, my: 'auto', py: 5 }}>
           <Typography
-            variant="h2"
+            variant="h3"
             sx={{
               fontFamily: 'var(--vp-font-display)',
-              fontWeight: 800,
-              fontSize: { lg: '2.55rem', xl: '2.85rem' },
-              lineHeight: 1.12,
-              letterSpacing: '-0.03em',
+              fontWeight: 700,
+              fontSize: { lg: '2.15rem', xl: '2.35rem' },
+              lineHeight: 1.18,
+              letterSpacing: '-0.028em',
               color: 'var(--vp-text-primary)',
-              mb: 2,
+              mb: 1.75,
             }}
           >
-            Share the moments that{' '}
-            <Box
-              component="span"
-              sx={{
-                background: 'var(--vp-accent-gradient)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              actually spark
-            </Box>{' '}
-            conversation.
+            A calmer space for everyday conversation.
           </Typography>
           <Typography
             sx={{
               color: 'var(--vp-text-secondary)',
-              fontSize: '1.02rem',
+              fontSize: '0.96rem',
               lineHeight: 1.6,
               mb: 4,
             }}
           >
-            VibePost brings together clean typography, fast media sharing, and focused feeds —
-            without algorithmic noise.
+            Publish updates, share photos, and connect with community members in a clean social workspace.
           </Typography>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             {HIGHLIGHTS.map((item) => (
               <Box
                 key={item.title}
@@ -89,18 +74,17 @@ export function AuthShell({ children }) {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: 1.5,
-                  p: 1.75,
-                  borderRadius: '16px',
-                  backgroundColor: 'var(--vp-card-glass)',
+                  p: 1.6,
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--vp-bg)',
                   border: '1px solid var(--vp-border)',
-                  backdropFilter: 'blur(12px)',
                 }}
               >
                 <Box
                   sx={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: '11px',
+                    width: 34,
+                    height: 34,
+                    borderRadius: '9px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -114,16 +98,15 @@ export function AuthShell({ children }) {
                 <Box>
                   <Typography
                     sx={{
-                      fontFamily: 'var(--vp-font-display)',
-                      fontWeight: 700,
-                      fontSize: '0.92rem',
+                      fontWeight: 600,
+                      fontSize: '0.88rem',
                       color: 'var(--vp-text-primary)',
                       mb: 0.25,
                     }}
                   >
                     {item.title}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)', fontSize: '0.84rem', lineHeight: 1.45 }}>
+                  <Typography variant="body2" sx={{ color: 'var(--vp-text-tertiary)', fontSize: '0.82rem', lineHeight: 1.45 }}>
                     {item.text}
                   </Typography>
                 </Box>
@@ -132,32 +115,30 @@ export function AuthShell({ children }) {
           </Box>
         </Box>
 
-        <Typography sx={{ position: 'relative', zIndex: 1, fontSize: '0.8rem', color: 'var(--vp-text-tertiary)' }}>
-          © {new Date().getFullYear()} VibePost · Built for clean social sharing
+        <Typography sx={{ fontSize: '0.78rem', color: 'var(--vp-text-tertiary)' }}>
+          © {new Date().getFullYear()} VibePost
         </Typography>
       </div>
 
       {/* Form panel */}
       <div className="vp-auth-panel">
-        <Box sx={{ width: '100%', maxWidth: 440, position: 'relative' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3 }}>
+        <Box sx={{ width: '100%', maxWidth: 430 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2.5 }}>
             {isStacked && (
-              <Box>
-                <Link to="/">
-                  <BrandLogo size={34} wordmarkClassName="" />
-                </Link>
-              </Box>
+              <Link to="/">
+                <BrandLogo size={30} wordmarkClassName="" />
+              </Link>
             )}
-            <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: 1.25 }}>
               <Link
                 to="/"
                 style={{
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
+                  fontSize: '0.83rem',
+                  fontWeight: 500,
                   color: 'var(--vp-text-tertiary)',
                 }}
               >
-                Explore feed
+                Back to feed
               </Link>
               <IconButton
                 size="small"
@@ -165,16 +146,17 @@ export function AuthShell({ children }) {
                 aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                 sx={{
                   border: '1px solid var(--vp-border)',
+                  borderRadius: '8px',
                   backgroundColor: 'var(--vp-surface)',
                   color: 'var(--vp-text-secondary)',
                 }}
               >
-                {isDark ? <LightModeRoundedIcon fontSize="small" /> : <DarkModeRoundedIcon fontSize="small" />}
+                {isDark ? <LightModeOutlinedIcon sx={{ fontSize: 18 }} /> : <DarkModeOutlinedIcon sx={{ fontSize: 18 }} />}
               </IconButton>
             </Box>
           </Box>
 
-          <Box className="vp-card vp-anim-fade-up" sx={{ p: { xs: 3, sm: 4 }, boxShadow: 'var(--vp-shadow-md)' }}>
+          <Box className="vp-card vp-anim-fade-up" sx={{ p: { xs: 2.75, sm: 3.5 }, boxShadow: 'var(--vp-shadow-sm)' }}>
             {children}
           </Box>
         </Box>
