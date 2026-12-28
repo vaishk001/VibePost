@@ -1,9 +1,10 @@
 # VibePost Backend
 
-Modular, deployment-ready REST API built with **Node.js, Express, Mongoose, MongoDB Atlas, Cloudinary, JWT, and bcrypt**.
+Modular, production-deployed REST API built with **Node.js, Express, Mongoose, MongoDB Atlas, Cloudinary, JWT, and bcrypt**.
 
-- **Live API (Render):** https://vibepost-api-pugr.onrender.com/api/v1
-- **Health Check:** https://vibepost-api-pugr.onrender.com/api/v1/health
+- **Live API Base (Render):** https://vibepost-api-pugr.onrender.com/api/v1
+- **Health Endpoint:** https://vibepost-api-pugr.onrender.com/api/v1/health
+- **Blueprint Config:** [`../render.yaml`](../render.yaml)
 
 ## Architecture
 
